@@ -1,8 +1,20 @@
 body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  background-color: #69a935;
+  height: 200vh;
+  position: relative;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+
+    &:before {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        inset: -100%;
+        transform: rotate(75deg);
+        transform-origin: center;
+        background-color: #69a935;
+        opacity: 1;
+        background: repeating-linear-gradient(45deg, #4d8e19 0, #4d8e19 28px, #69a935 28px, #69a935 56px);
+    }
 }
