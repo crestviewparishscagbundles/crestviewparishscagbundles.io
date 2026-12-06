@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import './NavBar.scss';
 import { Nav, Navbar } from 'react-bootstrap';
+import { NavLink, useLocation } from 'react-router';
+import './NavBar.scss';
 
 // Import images
 import ScagLifetimePowertrain from '../../images/powertrain.png';
@@ -8,6 +9,43 @@ import ParishCrestviewLogo from '../../images/parishCrestviewLogo.png';
 
 function NavBar({ onNavBarToggled })
 {
+    const [isToggled, setIsToggled] = useState(true);
+    const toggle = () => {
+        setIsToggled(!isToggled);
+        onNavBarToggled(!isToggled);
+    }
+
+    const linkClicked = () => {
+        if (!isToggled)
+        {
+            toggle();
+        }
+    }
+
+    window.onbeforeunload = () => {
+        if (!isToggled)
+        {
+            toggle();
+        }
+    }
+
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (!isToggled)
+            {
+                toggle();
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll);
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        }
+    }, [isToggled]); 
+
+
     return (
         <Navbar collapseOnSelect expand="xs" variant='dark' className='navbar'>
             <a>
@@ -19,6 +57,12 @@ function NavBar({ onNavBarToggled })
                 </a>
             </Navbar.Brand>
             <Navbar.Toggle aria-controls='navbar-collapse' aria-expanded='false' className='navbar-toggle' />
+            <Navbar.Collapse id='navbar-collapse' className="navbar-collapse">
+                <Nav>
+                    <NavLink to="" className="nav-link" onClick={linkClicked}>Bundles</NavLink>
+                    <NavLink to="/FAQs" className="nav-link" onClick={linkClicked}>FAQs</NavLink>
+                </Nav>
+            </Navbar.Collapse>
         </Navbar>
     );
 }
