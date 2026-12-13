@@ -1,6 +1,5 @@
 import { BrowserRouter as Router } from 'react-router';
 import { useState, useRef } from 'react';
-import SimpleMarquee from './components/fancy/blocks/simple-marquee';
 import './App.css';
 import './App.scss';
 import 'bootstrap/dist/css/bootstrap.min.css';
