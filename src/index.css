@@ -1,3 +1,19 @@
+:root,
+[data-bs-theme=dark]
+{
+  color-scheme: dark;
+  --parish-orange: #F76C01;
+  --grass-green: #26A10D;
+}
+
+
+[data-bs-theme=light]
+{
+  color-scheme: light;
+  --parish-orange: #F76C01;
+  --grass-green: #26A10D;
+}
+
 body {
   background-color: #69a935;
   height: 200vh;
@@ -18,3 +34,8 @@ body {
         background: repeating-linear-gradient(45deg, #4d8e19 0, #4d8e19 28px, #69a935 28px, #69a935 56px);
     }
 }
+
+/* Shadcn Styles */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
