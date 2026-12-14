@@ -4,8 +4,8 @@ import './BundlesSection.scss';
 import { default as CustomBundleBlock } from '../customBundle/CustomBundleBlock';
 import { BundleInfo, Bundles, BundleType } from '../../bundles';
 
-const ResidentialBundles = Bundles.filter(bundle => bundle.type === BundleType.RESIDENTIAL);
-const CommercialBundles = Bundles.filter(bundle => bundle.type === BundleType.COMMERCIAL);
+const ResidentialBundles = Bundles.filter(bundle => bundle.type === BundleType.RESIDENTIAL).sort((a,b) => a.deckSize - b.deckSize);
+const CommercialBundles = Bundles.filter(bundle => bundle.type === BundleType.COMMERCIAL).sort((a,b) => a.deckSize - b.deckSize);
 
 
 export default function BundlesSection()
@@ -67,7 +67,7 @@ export default function BundlesSection()
 }
 
 function InsertCustomBlockBreaks() {
-    const customBlockIndicator = new BundleInfo(null, "customblock", 0, "", BundleType.CUSTOM_INDICATOR);
+    const customBlockIndicator = new BundleInfo(null, "customblock", 0, 0, "", BundleType.CUSTOM_INDICATOR);
     const INDEX_MODIFIER = 5;
 
 
