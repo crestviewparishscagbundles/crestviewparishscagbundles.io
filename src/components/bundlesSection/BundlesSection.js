@@ -15,11 +15,11 @@ export default function BundlesSection()
         <div className="bundles-section">
             <h1 id="residential">Residential Bundles</h1>
             <div className='bundles-grid'>
-                {ResidentialBundles.map((bundle) => {
+                {ResidentialBundles.map((bundle, index) => {
                     if (bundle.type === BundleType.CUSTOM_INDICATOR)
                     {
                         return (
-                            <CustomBundleBlock />
+                            <CustomBundleBlock key={"custom at index: " + index} />
                         );
                     }
                     else
@@ -40,11 +40,11 @@ export default function BundlesSection()
             <br className='bundles-break' />
             <h1 id="commercial">Commercial Bundles</h1>
              <div className='bundles-grid'>
-                {CommercialBundles.map((bundle) => {
+                {CommercialBundles.map((bundle, index) => {
                     if (bundle.type === BundleType.CUSTOM_INDICATOR)
                     {
                         return (
-                            <CustomBundleBlock />
+                            <CustomBundleBlock key={"custom at index: " + index} />
                         );
                     }
                     else
