@@ -79,11 +79,21 @@ function InsertCustomBlockBreaks() {
         insertionIndex = insertionIndex + INDEX_MODIFIER;
     }
 
+    if (originalResidentialLength <= 4)
+    {
+        ResidentialBundles.splice(originalResidentialLength, 0, customBlockIndicator);
+    }
+
     var originalCommercialLength = CommercialBundles.length;
     insertionIndex = 4;
     while (insertionIndex <= originalCommercialLength)
     {
         CommercialBundles.splice(insertionIndex, 0, customBlockIndicator);
         insertionIndex = insertionIndex + INDEX_MODIFIER;
+    }
+
+    if (originalCommercialLength <= 4)
+    {
+        CommercialBundles.splice(originalCommercialLength, 0, customBlockIndicator);
     }
 }
