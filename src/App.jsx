@@ -1,4 +1,4 @@
-import { BrowserRouter as Router } from 'react-router';
+import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import { useState, useRef } from 'react';
 import './App.css';
 import './App.scss';
@@ -22,7 +22,9 @@ function App() {
             <div className='App'>
                 <NavBar onNavBarToggled={NavBarToggled} />
                 <CalloutsMarquee />
-                <BundlesSection />
+                <Routes>
+                    <Route path="/" element={<BundlesSection />} />
+                </Routes>
             </div>
         </Router>
     );
