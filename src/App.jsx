@@ -7,6 +7,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 // Import components
 import NavBar from './components/navBar/NavBar';
 import CalloutsMarquee from './components/calloutsMarquee/CalloutsMarquee';
+import BundlesSection from './components/bundlesSection/BundlesSection';
 
 function App() {
     const [isNavBarToggled, setIsNavBarToggled] = useState(true);
@@ -21,6 +22,7 @@ function App() {
             <div className='App'>
                 <NavBar onNavBarToggled={NavBarToggled} />
                 <CalloutsMarquee />
+                <BundlesSection />
             </div>
         </Router>
     );

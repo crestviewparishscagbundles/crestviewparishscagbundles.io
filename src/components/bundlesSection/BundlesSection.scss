@@ -1,0 +1,69 @@
+@use "/src/App.scss";
+
+.bundles-section {
+    margin-top: 1rem;
+    display: grid;
+    max-width: 100vw;
+    justify-content: space-evenly;
+
+    h1 {
+        @extend .poppins-extrabold;
+        color: white;
+        background-color: var(--parish-orange);
+        font-size: 1.5rem;
+        padding-left: 0.5rem;
+        width: calc(((35vw + 10px) * 2) + 8.5vw);
+    }
+}
+
+.bundles-grid {
+    display: grid;
+    max-width: 95vw;
+    grid-template-columns: repeat(2, 35vw);
+    column-gap: 8.5vw;
+    row-gap: 1.5vh;
+    margin-top: 0.5rem;
+}
+
+.card {
+    width: max-content;
+    padding: 10px;
+}
+
+.card-img-top {
+    width: 35vw;
+}
+
+.card-title {
+    @extend .poppins-extrabold;
+    margin-top: 7px;
+    margin-bottom: 3px;
+    font-size: 0.85rem;
+}
+
+.card-body {
+    @extend .poppins-light;
+    font-size: 0.5rem;
+    width: 35vw;
+    padding: 0;
+    text-wrap-style: pretty;
+}
+
+.select-bundle-button {
+    @extend .poppins-extrabold;
+    background-color: var(--parish-orange);
+    border: none;
+    border-radius: 0px;
+    width: 35vw;
+    font-size: 0.7rem;
+    padding: 5px;
+    margin-top: 10px;
+
+    &:hover {
+        background-color: var(--parish-orange);
+    }
+
+    &:active {
+        background-color: var(--parish-orange-active) !important;
+    }
+}

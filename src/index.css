@@ -3,6 +3,7 @@
 {
   color-scheme: dark;
   --parish-orange: #F76C01;
+  --parish-orange-active: #d15d05;
   --grass-green: #26A10D;
 }
 
@@ -11,6 +12,7 @@
 {
   color-scheme: light;
   --parish-orange: #F76C01;
+  --parish-orange-active: #d15d05;
   --grass-green: #26A10D;
 }
 
