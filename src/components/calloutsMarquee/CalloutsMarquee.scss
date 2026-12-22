@@ -2,12 +2,12 @@
 
 .bundles-marquee {
     height: max-content;
-    width: max-content;
     display: flex;
     flex-direction: row !important;
     margin-top: 0.75rem;
     padding: 1.5px 0 1.5px 0;
     background-color: var(--parish-orange);
+    overflow-x: clip;
 }
 
 .marquee-item {
