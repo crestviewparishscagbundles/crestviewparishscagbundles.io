@@ -62,4 +62,85 @@
     &:active {
         background-color: var(--parish-orange-active) !important;
     }
+}}
+
+.contact-modal {
+    @extend .poppins-light;
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+.title-row {
+    display: flex;
+    flex-direction: column;
+
+    p {
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+
+    #required {
+        font-style: italic;
+    }
+
+    #selected {
+        display: flex;
+        flex-direction: row;
+        margin-top: 10px;
+        column-gap: 10px;
+        
+        p {
+            font-size: 16px;
+        }
+
+        #selected-bundle-name {
+            font-weight: 500;
+        }
+    }
+}
+
+.modal-title {
+    font-size: 16px;
+}
+
+.contact-form {
+    font-size: 14px;
+
+    p {
+        margin-bottom: 0;
+    }
+
+    div {
+        display: flex;
+        flex-direction: row;
+        column-gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    input {
+        width: 100%;
+        border-width: 1px;
+        border-color: #858585;
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .submit-button {
+        @extend .base-button;
+        width: 100%;
+        background: var(--grass-green);
+        margin-top: 10px;
+        color: white;
+        font-size: 0.85rem;
+
+        &:hover {
+        background-color: var(--grass-green);
+        }
+
+        &:active {
+            background-color: var(--grass-green-active) !important;
+        }
+    }
 }
