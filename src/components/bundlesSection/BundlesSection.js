@@ -3,8 +3,10 @@ import { useForm } from 'react-hook-form';
 import { Card, Button, Modal } from 'react-bootstrap';
 import './BundlesSection.scss';
 
-import { default as CustomBundleBlock } from '../customBundle/CustomBundleBlock';
 import { BundleInfo, Bundles, BundleType } from '../../bundles';
+
+import ScagImage from '../../images/scag.png';
+import StihlImage from '../../images/stihl.png';
 
 export default function BundlesSection()
 {
@@ -29,10 +31,12 @@ export default function BundlesSection()
                 <div className='title-row'>
                     <Modal.Title>Fill out this form and a Parish Bundle Buddy will contact you shortly!</Modal.Title>
                     <p id="required">* Indicates a required field</p>
-                    <div id="selected">
-                        <p>Selected Package:</p>
-                        <p id="selected-bundle-name">{selectedBundle}</p>
-                    </div>
+                    { selectedBundle.type != BundleType.CUSTOM_INDICATOR && (
+                        <div id="selected" >
+                            <p>Selected Package:</p>
+                            <p id="selected-bundle-name">{selectedBundle.name}</p>
+                        </div>
+                    )}
                 </div>
             </Modal.Header>
             <Modal.Body>
@@ -110,6 +114,28 @@ export default function BundlesSection()
                                 </span>
                             )}
                         </div>
+                        { selectedBundle.type === BundleType.CUSTOM_INDICATOR && (
+                            <div id="desired-package">
+                                <p>Desired Package*</p>
+                                <textarea
+                                    rows={6}
+                                    name='desiredPackage'
+                                    {
+                                        ...register('desiredPackage', {
+                                            required: {
+                                                value: true,
+                                                message: "Please enter the desired package specs."
+                                            }
+                                        })
+                                    }
+                                    placeholder='Desired package specifications' />
+                                { errors.desiredPackage && (
+                                    <span className='error-message'>
+                                        { errors.desiredPackage.message}
+                                    </span>
+                                )}
+                            </div>
+                        )}
                         <button className='submit-button' type='submit'>Submit</button>
                     </form>
                 </div>
@@ -118,8 +144,7 @@ export default function BundlesSection()
     );
 
     const bundleClicked = (bundle) => {
-        console.log(bundle);
-        setSelectedBundle(bundle.name);
+        setSelectedBundle(bundle);
         handleShowContactModal();
     }
 
@@ -133,7 +158,16 @@ export default function BundlesSection()
                     if (bundle.type === BundleType.CUSTOM_INDICATOR)
                     {
                         return (
-                            <CustomBundleBlock key={"custom at index: " + index} />
+                            <div className='custom-bundle-block' key={"custom bundle at index: " + index}>
+                                <Card className='custom-bundle-row'>
+                                    <img src={ScagImage} alt="Scag logo" className='scag-image' />
+                                    <div className='custom-bundle-button-column'>
+                                        <p className='custom-bundle-text'>DON'T SEE WHAT YOU'RE LOOKING FOR?</p>
+                                        <Button id={index + "_customButton"} className='custom-bundle-button' onClick={() => bundleClicked(bundle)}>BUILD YOUR OWN BUNDLE</Button>
+                                    </div>
+                                    <img src={StihlImage} alt="Stihl logo" className='stihl-image' />
+                                </Card>
+                            </div>
                         );
                     }
                     else
@@ -158,7 +192,16 @@ export default function BundlesSection()
                     if (bundle.type === BundleType.CUSTOM_INDICATOR)
                     {
                         return (
-                            <CustomBundleBlock key={"custom at index: " + index} />
+                            <div className='custom-bundle-block' key={"custom bundle at index: " + index}>
+                                <Card className='custom-bundle-row'>
+                                    <img src={ScagImage} alt="Scag logo" className='scag-image' />
+                                    <div className='custom-bundle-button-column'>
+                                        <p className='custom-bundle-text'>DON'T SEE WHAT YOU'RE LOOKING FOR?</p>
+                                        <Button id={index + "_customButton"} className='custom-bundle-button' onClick={() => bundleClicked(bundle)}>BUILD YOUR OWN BUNDLE</Button>
+                                    </div>
+                                    <img src={StihlImage} alt="Stihl logo" className='stihl-image' />
+                                </Card>
+                            </div>
                         );
                     }
                     else

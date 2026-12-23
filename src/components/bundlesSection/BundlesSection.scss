@@ -62,7 +62,7 @@
     &:active {
         background-color: var(--parish-orange-active) !important;
     }
-}}
+}
 
 .contact-modal {
     @extend .poppins-light;
@@ -114,7 +114,7 @@
 
     div {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         column-gap: 10px;
         margin-bottom: 10px;
     }
@@ -143,4 +143,66 @@
             background-color: var(--grass-green-active) !important;
         }
     }
+
+    #desired-package {
+        
+        textarea {
+             width: 100%;
+            border-width: 1px;
+            border-color: #858585;
+            padding-left: 3px;
+            padding-right: 3px;
+        }
+    }
+}
+
+.custom-bundle-block
+{
+    margin: 0.5rem 0;
+    grid-column: span 2;
+}
+
+.custom-bundle-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(((35vw + 10px) * 2) + 8.5vw);
+}
+
+.custom-bundle-button-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-bundle-text {
+    @extend .poppins-extrabold;
+    margin-bottom: 3px;
+    font-size: 0.55rem;
+}
+
+.custom-bundle-button {
+    @extend .base-button;
+    background-color: var(--grass-green);
+
+    &:hover {
+        background-color: var(--grass-green);
+    }
+
+    &:active {
+        background-color: var(--grass-green-active) !important;
+    }
+}
+
+.logo-images {
+    width: 12vw;
+    height: 4vh;
+}
+
+.scag-image {
+    @extend .logo-images;
+}
+
+.stihl-image {
+    @extend .logo-images;
 }
