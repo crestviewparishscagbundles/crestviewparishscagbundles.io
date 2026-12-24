@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Card, Button, Modal } from 'react-bootstrap';
 import './BundlesSection.scss';
 
-import { BundleInfo, Bundles, BundleType } from '../../bundles';
+import { BundleInfo, Bundles, BundleType } from '../../data/bundles';
 
 import ScagImage from '../../images/scag.png';
 import StihlImage from '../../images/stihl.png';
