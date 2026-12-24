@@ -31,21 +31,10 @@
 
 .navbar-nav {
     align-items: center;
-    backdrop-filter: blur(10px);
-    --webkit-backdrop-filter: blur(10px); /* Safari support */
+    background-color: var(--parish-orange);
     margin-top: 0.5rem;
     position: relative;
     z-index: 100;
-
-    &:before
-    {
-        filter: blur(10px);
-    }
-
-    &:after
-    {
-        filter: blur(10px);
-    }
 }
 
 .nav-link {
