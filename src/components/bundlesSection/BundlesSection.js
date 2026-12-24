@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { Card, Button, Modal } from 'react-bootstrap';
 import './BundlesSection.scss';
@@ -10,6 +10,11 @@ import StihlImage from '../../images/stihl.png';
 
 export default function BundlesSection()
 {
+   const cardRef = useOutsideClick(() => {
+        setCardExpanded(false);
+        setExpandedCardId("");
+   });
+
     const {
         register,
         handleSubmit,
@@ -19,6 +24,9 @@ export default function BundlesSection()
 
     const ResidentialBundles = useMemo(() => { return Bundles.filter(bundle => bundle.type === BundleType.RESIDENTIAL).sort((a,b) => a.deckSize - b.deckSize);}, []);
     const CommercialBundles = useMemo(() => { return Bundles.filter(bundle => bundle.type === BundleType.COMMERCIAL).sort((a,b) => a.deckSize - b.deckSize);}, []);
+
+    const [cardExpanded, setCardExpanded] = useState(false);
+    const [expandedCardId, setExpandedCardId] = useState("");
 
     const [selectedBundle, setSelectedBundle] = useState("");
     const [showContactModal, setShowContactModal] = useState(false);
@@ -148,6 +156,19 @@ export default function BundlesSection()
         handleShowContactModal();
     }
 
+    const handleCardClick = (bundle) => {
+        if (!cardExpanded)
+        {
+            console.log("Expanding selected card.");
+            setCardExpanded(true);
+            setExpandedCardId(bundle.name);
+        }
+        else
+        {
+            console.log("Card already expanded. Skipping.");
+        }
+    }
+
     useMemo(() => {InsertCustomBlockBreaks()}, []);
     return (
         <div className="bundles-section">
@@ -173,7 +194,7 @@ export default function BundlesSection()
                     else
                     {
                         return (
-                            <Card key={bundle.name}>
+                            <Card ref={cardRef} key={bundle.name} id={bundle.name} onClick={() => handleCardClick(bundle)} className={`${cardExpanded && bundle.name === expandedCardId ? 'expanded' : ''}`}>
                                 <Card.Body>
                                     <Card.Img alt={bundle.name + " Image"} src={bundle.image} variant='top' />
                                     <Card.Title>{bundle.name}</Card.Title>
@@ -207,7 +228,7 @@ export default function BundlesSection()
                     else
                     {
                         return (
-                            <Card key={bundle.name}>
+                            <Card ref={cardRef} key={bundle.name} id={bundle.name} onClick={() => handleCardClick(bundle)} className={`${cardExpanded && bundle.name === expandedCardId ? 'expanded' : ''}`}>
                                 <Card.Body>
                                     <Card.Img alt={bundle.name + " Image"} src={bundle.image} variant='top' />
                                     <Card.Title>{bundle.name}</Card.Title>
@@ -252,4 +273,24 @@ export default function BundlesSection()
             CommercialBundles.splice(originalCommercialLength, 0, customBlockIndicator);
         }
     }
+}
+
+function useOutsideClick(callback) {
+    const ref = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (ref.current && !ref.current.contains(event.target)) {
+                callback();
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside, true);
+
+        return() => {
+            document.removeEventListener('mouseDown', handleClickOutside, true);
+        };
+    }, [callback]);
+
+    return ref;
 }

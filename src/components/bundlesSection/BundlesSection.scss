@@ -206,3 +206,8 @@
 .stihl-image {
     @extend .logo-images;
 }
+
+.expanded {
+    transform: scale(1.75) !important;
+    z-index: 1000;
+}
