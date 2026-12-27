@@ -47,7 +47,7 @@ function NavBar({ onNavBarToggled })
 
 
     return (
-        <Navbar collapseOnSelect expand="xs" variant='dark' className='navbar'>
+        <Navbar collapseOnSelect expand="xs" variant='dark' className='navbar' onToggle={toggle} expanded={!isToggled}>
             <a>
                 <img src={ScagLifetimePowertrain} alt="Logo for Parish Tractor Crestview's Scag Lifetime Powertrain Warranty" className='ptw-logo' />
             </a>
