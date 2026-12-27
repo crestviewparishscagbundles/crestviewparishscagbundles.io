@@ -5,7 +5,7 @@ import './BundlesSection.scss';
 
 import { BundleInfo, Bundles, BundleType } from '../../data/bundles';
 
-import ScagImage from '../../images/scag.png';
+import SCAGImage from '../../images/scag.png';
 import StihlImage from '../../images/stihl.png';
 
 export default function BundlesSection()
@@ -212,7 +212,7 @@ export default function BundlesSection()
                         return (
                             <div className='custom-bundle-block' key={"custom bundle at index: " + index}>
                                 <Card className='custom-bundle-row'>
-                                    <img src={ScagImage} alt="Scag logo" className='scag-image' />
+                                    <img src={SCAGImage} alt="SCAG logo" className='scag-image' />
                                     <div className='custom-bundle-button-column'>
                                         <p className='custom-bundle-text'>DON'T SEE WHAT YOU'RE LOOKING FOR?</p>
                                         <Button id={index + "_customButton"} className='custom-bundle-button' onClick={() => bundleClicked(bundle)}>BUILD YOUR OWN BUNDLE</Button>
@@ -246,7 +246,7 @@ export default function BundlesSection()
                         return (
                             <div className='custom-bundle-block' key={"custom bundle at index: " + index}>
                                 <Card className='custom-bundle-row'>
-                                    <img src={ScagImage} alt="Scag logo" className='scag-image' />
+                                    <img src={SCAGImage} alt="SCAG logo" className='scag-image' />
                                     <div className='custom-bundle-button-column'>
                                         <p className='custom-bundle-text'>DON'T SEE WHAT YOU'RE LOOKING FOR?</p>
                                         <Button id={index + "_customButton"} className='custom-bundle-button' onClick={() => bundleClicked(bundle)}>BUILD YOUR OWN BUNDLE</Button>

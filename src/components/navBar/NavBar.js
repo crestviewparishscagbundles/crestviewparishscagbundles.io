@@ -4,7 +4,7 @@ import { NavLink, useLocation } from 'react-router';
 import './NavBar.scss';
 
 // Import images
-import ScagLifetimePowertrain from '../../images/powertrain.png';
+import SCAGLifetimePowertrain from '../../images/powertrain.png';
 import ParishCrestviewLogo from '../../images/parishCrestviewLogo.png';
 
 function NavBar({ onNavBarToggled })
@@ -49,7 +49,7 @@ function NavBar({ onNavBarToggled })
     return (
         <Navbar collapseOnSelect expand="xs" variant='dark' className='navbar' onToggle={toggle} expanded={!isToggled}>
             <a>
-                <img src={ScagLifetimePowertrain} alt="Logo for Parish Tractor Crestview's Scag Lifetime Powertrain Warranty" className='ptw-logo' />
+                <img src={SCAGLifetimePowertrain} alt="Logo for Parish Tractor Crestview's SCAG Lifetime Powertrain Warranty" className='ptw-logo' />
             </a>
             <Navbar.Brand className="brand">
                 <a href="/">
