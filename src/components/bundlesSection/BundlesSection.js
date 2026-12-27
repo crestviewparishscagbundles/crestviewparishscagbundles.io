@@ -162,6 +162,37 @@ export default function BundlesSection()
             console.log("Expanding selected card.");
             setCardExpanded(true);
             setExpandedCardId(bundle.name);
+
+            var element = document.getElementById(bundle.name);
+
+            var vW = window.innerWidth;
+            var middleWidth = vW / 2;
+            var vH = window.innerHeight;
+            var middleHeight = vH / 2;
+            var boundingLeft = element.getBoundingClientRect().left;
+            var boundingTop = element.getBoundingClientRect().top;
+
+            if (boundingLeft < middleWidth)
+            {
+                var calc = (middleWidth - (vW * .30));
+                element.style.setProperty("left", (calc.toString() + "px"));
+            }
+            else if  (boundingLeft > middleWidth)
+            {
+                var calc = (middleWidth - (vW * .70));
+                element.style.setProperty("left", (calc.toString() + "px"));
+            }
+
+            if (boundingTop < middleHeight)
+            {
+                var calc = (middleHeight - (vH * .50));
+                element.style.setProperty("top", (calc.toString() + "px"));
+            }
+            else if (boundingTop > middleHeight)
+            {
+                var calc = (middleHeight - (vH * .90));
+                element.style.setProperty("top", (calc.toString() + "px"));
+            }
         }
         else
         {
@@ -194,7 +225,7 @@ export default function BundlesSection()
                     else
                     {
                         return (
-                            <Card ref={cardRef} key={bundle.name} id={bundle.name} onClick={() => handleCardClick(bundle)} className={`${cardExpanded && bundle.name === expandedCardId ? 'expanded' : ''}`}>
+                            <Card ref={cardRef} key={bundle.name} id={bundle.name} onClick={() => handleCardClick(bundle)} className={`${cardExpanded && bundle.name === expandedCardId ? 'expanded' : 'not-expanded'}`}>
                                 <Card.Body>
                                     <Card.Img alt={bundle.name + " Image"} src={bundle.image} variant='top' />
                                     <Card.Title>{bundle.name}</Card.Title>

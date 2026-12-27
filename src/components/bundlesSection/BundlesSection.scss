@@ -206,3 +206,9 @@
     transform: scale(1.75) !important;
     z-index: 1000;
 }
+
+.not-expanded {
+    z-index: 0;
+    left: 0px !important;
+    top: 0px !important;
+}
