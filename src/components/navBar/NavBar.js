@@ -52,7 +52,7 @@ function NavBar({ onNavBarToggled })
                 <img src={ScagLifetimePowertrain} alt="Logo for Parish Tractor Crestview's Scag Lifetime Powertrain Warranty" className='ptw-logo' />
             </a>
             <Navbar.Brand className="brand">
-                <a>
+                <a href="/">
                     <img src={ParishCrestviewLogo} alt="Parish Tractor Crestview logo" className="ptc-logo" />
                 </a>
             </Navbar.Brand>
