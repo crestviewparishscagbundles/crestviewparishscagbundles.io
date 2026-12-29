@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
+import emailjs from '@emailjs/browser';
 import { Card, Button, Modal } from 'react-bootstrap';
 import './BundlesSection.scss';
 
@@ -33,6 +34,46 @@ export default function BundlesSection()
     const handleShowContactModal = () => setShowContactModal(true);
     const handleCloseContactModal = () => setShowContactModal(false);
 
+    const [disabled, setDisabled] = useState(false);
+    const onSubmit = async(data) => {
+        const { bundleName, name, email, number, desiredPackage } = data;
+        console.log(data);
+
+        try
+        {
+            // Disable form while submitting
+            setDisabled(true);
+
+            // Define template parameters
+            const templateParams = {
+                bundleName,
+                name,
+                email,
+                number,
+                desiredPackage
+            };
+
+            // Send email
+            await emailjs.send(
+                process.env.REACT_APP_EMAILJS_SERVICE_ID,
+                process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+                templateParams,
+                process.env.REACT_APP_EMAILJS_PUBLIC_KEY,
+            );
+
+            alert("Your package request has been sent, thank you for reaching out. A Parish Bundle Buddy will contact you soon!");
+        } catch (e)
+        {
+            console.error(e);
+            alert("Uh oh! Something went wrong while trying to send your package request. Please try again.");
+        } finally {
+            // Re-enable form submission
+            setDisabled(false);
+            // Reset contact form
+            reset();
+        }
+    }
+
     const contactModal = (
         <Modal className="contact-modal" show={showContactModal} onHide={handleCloseContactModal}>
             <Modal.Header closeButton>
@@ -49,7 +90,15 @@ export default function BundlesSection()
             </Modal.Header>
             <Modal.Body>
                 <div className='contact-form'>
-                    <form id="contact-form">
+                    <form 
+                        id="contact-form"
+                        onSubmit={handleSubmit(onSubmit)}>
+                        <input 
+                            type='hidden' 
+                            name='bundleName'
+                            value={selectedBundle.name}
+                            {...register('bundleName')}
+                        />
                         <div>
                             <p>Name*</p>
                             <input
