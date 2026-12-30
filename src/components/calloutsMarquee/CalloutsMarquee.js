@@ -3,7 +3,7 @@ import "./CalloutsMarquee.scss";
 
 const marqueeItems = [
     "All new SCAG bundles come with a Parish Tractor Crestview Lifetime Powertrain Warranty.",
-    "Residentital and commercial bundles available.",
+    "Residential and commercial bundles available.",
     "Build your own custom bundle.",
     "0% financing available."
 ]

@@ -27,3 +27,12 @@
 .shrink-0.flex {
     display: flex;
 }
+
+@media (min-width: 775px)
+{
+    .marquee-item {
+        p {
+            font-size: 1.4rem;
+        }
+    }
+}

@@ -39,6 +39,23 @@
 
 .nav-link {
     @extend .poppins-light;
-    width:fit-content;
+    width: fit-content;
     color: white;
+}
+
+@media (min-width: 775px)
+{
+    .navbar {
+        margin-left: 1vw;
+        margin-right: 4vw;
+    }
+
+    .navbar-toggler-icon
+    {
+        transform: scale(1.75);
+    }
+
+    .nav-link {
+        font-size: 1.5rem;
+    }
 }

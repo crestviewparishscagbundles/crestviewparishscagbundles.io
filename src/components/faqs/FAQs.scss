@@ -47,3 +47,13 @@
         background-color: var(--parish-orange);
     }
 }
+
+@media (min-width: 775px) {
+    .accordion-button {
+        font-size: 1.25rem;
+    }
+
+    .accordion-body {
+        font-size: 1.25rem;
+    }
+}

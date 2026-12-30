@@ -26,3 +26,10 @@
       width: calc(((35vw + 10px) * 2) + 8.5vw);
       text-align: center;
 }
+
+@media (min-width: 775px)
+{
+  .header {
+    font-size: 2rem;
+  }
+}

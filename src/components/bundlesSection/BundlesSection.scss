@@ -212,3 +212,35 @@
     left: 0px !important;
     top: 0px !important;
 }
+
+@media (min-width: 775px)
+{
+    .card-body {
+        font-size: 0.8rem;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+
+    .custom-bundle-row {
+        justify-content: space-around;
+    }
+
+    .logo-images {
+        width: 10vw;
+    }
+
+    .custom-bundle-text {
+        font-size: 1rem;
+    }
+
+    .base-button {
+        font-size: 1rem;
+    }
+
+    .expanded {
+        transform: scale(1.6) !important;
+        z-index: 1000;
+    }
+}
