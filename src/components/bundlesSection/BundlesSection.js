@@ -255,6 +255,7 @@ export default function BundlesSection()
             {contactModal}
             <h1 id="residential">Residential Bundles</h1>
             <div className='bundles-grid'>
+                {console.log("Residential data: ", ResidentialBundles)}
                 {ResidentialBundles.map((bundle, index) => {
                     if (bundle.type === BundleType.CUSTOM_INDICATOR)
                     {
