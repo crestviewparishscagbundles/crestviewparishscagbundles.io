@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router';
+import { HashRouter as Router, Routes, Route } from 'react-router';
 import { useState, useRef } from 'react';
 import './App.css';
 import './App.scss';
@@ -19,7 +19,7 @@ function App() {
     }
 
     return(
-        <Router basename={process.env.PUBLIC_URL}>
+        <Router>
             <div className='App'>
                 <NavBar onNavBarToggled={NavBarToggled} />
                 <CalloutsMarquee />
