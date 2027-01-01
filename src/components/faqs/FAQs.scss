@@ -36,6 +36,7 @@
 .accordion-body {
     @extend .poppins-light;
     font-size: 0.9rem;
+    text-wrap-style: pretty;
 }
 
 .accordion-button {

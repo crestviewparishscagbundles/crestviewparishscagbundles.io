@@ -33,6 +33,7 @@
     "bootstrap": "^5.3.9",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "dompurify": "^3.5.3",
     "gh-pages": "^6.3.0",
     "lucide-react": "^1.89.0",
     "motion": "^15.0.2",

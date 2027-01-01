@@ -1,7 +1,7 @@
 export const FAQ = [
     {
         "question": "Where can I buy a SCAG zero-turn mower package in the Florida Panhandle or South Alabama?",
-        "answer": "Parish Tractor Crestview located at 1775 E. James Lee Blvd in Crestview Florida. Pre-made and custom SCAG and Stihl zero turn bundles available."
+        "answer": "Parish Tractor Crestview located at <a href=\"https://www.google.com/maps/search/1775+E.+James+Lee+Blvd?entry=gmail&source=g\">1775 E. James Lee Blvd</a> in Crestview Florida. Pre-made and custom SCAG and Stihl zero turn bundles available."
     },
     {
         "question": "What comes in a SCAG zero-turn mower bundle?",
@@ -13,7 +13,7 @@ export const FAQ = [
     },
     {
         "question": "Can I build my own SCAG and STIHL equipment package?",
-        "answer": "Yes, custom SCAG zero turn bundles are available. Click the \"Build Your Own Bundle\" button to start or call us at 850-682-3366."
+        "answer": "Yes, custom SCAG zero turn bundles are available. Click the \"Build Your Own Bundle\" button to start or call us at <a href=\"tel:(850)%20682-3366\">850-682-3366.</a>"
     },
     {
         "question": "Can I finance a SCAG mower and STIHL equipment together?",
@@ -37,23 +37,19 @@ export const FAQ = [
     },
     {
         "question": "Which SCAG mowers qualify for 0% financing?",
-        "answer": "Eligible models and available term lengths for the 0% offer."
+        "answer": "Almost all SCAG models qualify for 0% financing when the promotion is available. Additional fees may apply."
     },
     {
         "question": "Can I get a SCAG mower with $0 down?",
-        "answer": "Eligible offers, models, and any amount due at signing."
+        "answer": "Yes; qualified buyers can purchase SCAG zero-turn bundles with a $0 initial down payment (subject to credit approval through our financing sources)."
     },
     {
         "question": "Which SCAG mowers can I finance for up to 120 months?",
-        "answer": "Qualifying models or packages and the rates and down payments for those terms."
+        "answer": "120-month financing for SCAG mowers is available for bundles totaling over $15,000. Subject to credit approval for well-qualified buyers."
     },
     {
         "question": "Can I apply online from Florida or Alabama?",
-        "answer": "Link directly to the online application and explain what happens after submission."
-    },
-    {
-        "question": "Can I finance a SCAG mower and STIHL tools together?",
-        "answer": "Explain bundle financing and identify which equipment can go on the same application."
+        "answer": "Yes! We offer a secure link for financing applications where customers can submit their information through our website. You can start your application <a href=\"https://www.parishtractor.com/new/financing\">here</a>!"
     }
 ]
 
