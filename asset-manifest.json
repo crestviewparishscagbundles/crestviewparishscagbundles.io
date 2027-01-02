@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "./static/css/main.f88a7bfa.css",
+    "main.css": "./static/css/main.544d2aa4.css",
     "main.js": "./static/js/main.3acf79a8.js",
     "static/js/739.a5914030.chunk.js": "./static/js/739.a5914030.chunk.js",
     "static/js/634.82cf3291.chunk.js": "./static/js/634.82cf3291.chunk.js",
@@ -8,13 +8,13 @@
     "static/media/Bundle1.jpg": "./static/media/Bundle1.7bacea51a8bf42d95130.jpg",
     "static/media/parishCrestviewLogo.png": "./static/media/parishCrestviewLogo.cf7b4ec85f5344ca5467.png",
     "index.html": "./index.html",
-    "main.f88a7bfa.css.map": "./static/css/main.f88a7bfa.css.map",
+    "main.544d2aa4.css.map": "./static/css/main.544d2aa4.css.map",
     "main.3acf79a8.js.map": "./static/js/main.3acf79a8.js.map",
     "739.a5914030.chunk.js.map": "./static/js/739.a5914030.chunk.js.map",
     "634.82cf3291.chunk.js.map": "./static/js/634.82cf3291.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f88a7bfa.css",
+    "static/css/main.544d2aa4.css",
     "static/js/main.3acf79a8.js"
   ]
 }
