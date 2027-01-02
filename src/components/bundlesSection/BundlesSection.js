@@ -253,6 +253,10 @@ export default function BundlesSection()
     return (
         <div className="bundles-section">
             {contactModal}
+            <div className='welcome-text'>
+                <h1>Welcome!</h1>
+                <p>Welcome to Parish Tractor in Crestview, Florida. We are your trusted <strong>SCAG Power Equipment Pro Gold</strong> dealer where every new SCAG zero-turn comes with a complimentary Parish Tractor Lifetime Powertrain Warranty! Check out some of our most popular packages below or build your own custom package by clicking any <strong><i>Build Your Own Bundle</i></strong> button. The Parish Bundle Buddies look forward to serving you!</p>
+            </div>
             <h1 id="residential">Residential Bundles</h1>
             <div className='bundles-grid'>
                 {ResidentialBundles.map((bundle, index) => {

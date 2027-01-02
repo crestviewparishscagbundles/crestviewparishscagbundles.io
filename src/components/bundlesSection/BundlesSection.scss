@@ -11,6 +11,27 @@
     }
 }
 
+.welcome-text {
+    @extend .poppins-light;
+    max-width: 85vw;
+    text-wrap-style: pretty;
+    margin-bottom: 0.5rem;
+    width: calc(((35vw + 10px) * 2) + 8.5vw);
+
+    p {
+        color: black;
+        background-color: white;
+        padding: 10px;
+        border-radius: 0.325rem;
+        border-color: var(--bs-border-color-translucent);
+        border-width: var(--bs-border-width);
+    }
+
+    strong {
+        @extend .poppins-extrabold;
+    }
+}
+
 .bundles-grid {
     display: grid;
     max-width: 95vw;
