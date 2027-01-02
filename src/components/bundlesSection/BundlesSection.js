@@ -223,23 +223,23 @@ export default function BundlesSection()
 
             if (boundingLeft < middleWidth)
             {
-                var calc = (middleWidth - (vW * .30));
+                var calc = (middleWidth - (vW * .28));
                 element.style.setProperty("left", (calc.toString() + "px"));
             }
             else if  (boundingLeft > middleWidth)
             {
-                var calc = (middleWidth - (vW * .70));
+                var calc = (middleWidth - (vW * .72));
                 element.style.setProperty("left", (calc.toString() + "px"));
             }
 
             if (boundingTop < middleHeight)
             {
-                var calc = (middleHeight - (vH * .50));
+                var calc = (middleHeight - (vH * .40));
                 element.style.setProperty("top", (calc.toString() + "px"));
             }
             else if (boundingTop > middleHeight)
             {
-                var calc = (middleHeight - (vH * .90));
+                var calc = (middleHeight - (vH * .70));
                 element.style.setProperty("top", (calc.toString() + "px"));
             }
         }
@@ -280,6 +280,7 @@ export default function BundlesSection()
                                     <Card.Title>{bundle.name}</Card.Title>
                                     <Card.Body>{bundle.specs}</Card.Body>
                                 </Card.Body>
+                                <p className='close-text' hidden={!cardExpanded && bundle.name != expandedCardId}>Click anywhere outside of bundle to close.</p>
                                 <Button className='select-bundle-button' id={bundle.name + "_button"} onClick={() => bundleClicked(bundle)}>SELECT THIS BUNDLE</Button>
                             </Card>
                         );

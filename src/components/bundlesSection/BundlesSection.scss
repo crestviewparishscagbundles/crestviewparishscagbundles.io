@@ -44,10 +44,19 @@
     text-wrap-style: pretty;
 }
 
+.close-text {
+    @extend .poppins-light;
+    font-size: 0.35rem;
+    font-style: italic;
+    margin-bottom: 2px;
+    margin-top: 10px;
+    text-align: center;
+    color: rgb(91, 91, 91);
+}
+
 .select-bundle-button {
     @extend .base-button;
     background-color: var(--parish-orange);
-    margin-top: 10px;
     width: 35vw;
 
     &:hover {
@@ -203,7 +212,7 @@
 }
 
 .expanded {
-    transform: scale(1.75) !important;
+    transform: scale(2.2) !important;
     z-index: 1000;
 }
 
